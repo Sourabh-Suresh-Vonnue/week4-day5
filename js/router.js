@@ -30,6 +30,7 @@ export class Router {
     const content = renderFn(renderFnArgs);
     if (!content) return '';
 
-    this.app.innerHTML = content;
+    this.app.innerHTML = '';
+    this.app.appendChild(content);
   }
 }
