@@ -1,6 +1,7 @@
-import { addTransactionBtn, closeModalBtn } from './button.js';
+import { dispatch } from '../state-manager.js';
+import { addTransactionBtn, closeModalBtn, updateTransactionBtn } from './button.js';
 
-export function createModal() {
+export function createModal(formType) {
   const modal = document.createElement('dialog');
   modal.id = 'add-tansaction-modal';
   const closeBtn = closeModalBtn();
@@ -27,26 +28,49 @@ export function createModal() {
           <textarea name="transaction-form--note" id="transaction-form--note"></textarea>
           <br /><br />
         `;
-  const addBtn = addTransactionBtn('submit');
+  let submitBtn;
+  if (formType == 'update-expense') {
+    submitBtn = updateTransactionBtn('submit', 'Update Expense');
+  } else {
+    submitBtn = addTransactionBtn('submit');
+  }
   form.addEventListener('submit', (event) => {
+    console.log(event);
+
     event.preventDefault();
-    const inputs = Array.from(form.querySelectorAll('input'));
-    const [date, to, amount] = inputs.map((input) => input.value.trim());
+    const inputs = Array.from(form.querySelectorAll('input, textarea'));
+    const [date, to, amount, note] = inputs.map((input) => input.value.trim());
     if (date === '' || to === '' || amount === '') {
       alert("Fields can't be empty.");
+      return;
     }
-    addTransaction(date, to, amount);
+
+    if (formType == 'update-expense') {
+      updateTransaction(form.dataset.transactionId, new Date(date), to, Number(amount), note);
+    } else {
+      addTransaction(new Date(date), to, Number(amount), note);
+    }
     form.reset();
 
     modal.close();
   });
-  form.appendChild(addBtn);
+  form.appendChild(submitBtn);
   modal.appendChild(form);
   return modal;
 }
 
-function addTransaction(date, to, amount) {
-  console.log(date, to, amount);
-  const formattedDate = new Date(date).toLocaleDateString('en-IN');
-  console.log(formattedDate);
+function addTransaction(date, to, amount, note) {
+  dispatch({
+    type: 'ADD_EXPENSE',
+    transaction: { id: Date.now(), date: date, to: to, amount: amount, note: note },
+  });
+}
+
+function updateTransaction(id, date, to, amount, note) {
+  console.log(id, date, to, amount, note);
+  dispatch({
+    type: 'UPDATE_EXPENSE',
+    transactionId: id,
+    transaction: { date: date, to: to, amount: amount, note: note },
+  });
 }

@@ -19,7 +19,6 @@ export class Router {
     let renderFnArgs = null;
     const pathParts = path.split('/');
     if (pathParts.at(-2) == 'details') {
-      console.log('hi');
       renderFn = this.#routes['/' + pathParts.at(-2)];
       renderFnArgs = pathParts.at(-1);
     } else {

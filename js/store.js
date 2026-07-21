@@ -16,3 +16,10 @@ export function createStore(initialState, reducer) {
   };
   return { getState, dispatch, subscribe };
 }
+
+export const storageMiddleWare = (store) => (next) => (action) => {
+  const result = next(action);
+  const nextState = store.getState();
+  localStorage.setItem('state', JSON.stringify(nextState));
+  return result;
+};

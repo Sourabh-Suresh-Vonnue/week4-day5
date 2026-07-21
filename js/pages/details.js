@@ -26,10 +26,9 @@ export function details(id) {
   `;
   const state = getState();
   const transactionDetails = state.transactions.find((transaction) => transaction.id == id);
-  console.log(transactionDetails);
 
   details.querySelector('.transaction--date .transaction--value').textContent =
-    transactionDetails.date;
+    transactionDetails.date.toLocaleDateString('en-IN');
   details.querySelector('.transaction--to .transaction--value').textContent = transactionDetails.to;
   details.querySelector('.transaction--amount .transaction--value').textContent =
     transactionDetails.amount;

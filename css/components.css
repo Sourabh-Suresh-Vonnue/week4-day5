@@ -10,7 +10,7 @@
 
   > div {
     display: flex;
-    gap: 5px;
+    gap: 10px;
     padding: 5px;
     background-color: rgb(223, 237, 250);
   }
@@ -25,10 +25,11 @@
   }
 
   .transaction--details-link {
+    width: fit-content;
     text-decoration: none;
     font-size: 14px;
     text-align: right;
-    margin-top: 5px;
+    margin-left: auto;
   }
 }
 
@@ -43,6 +44,7 @@
   width: fit-content;
   padding: 10px;
   border-radius: 10px;
+  margin: auto;
 }
 
 #add-tansaction-modal:not([open]) {
@@ -87,4 +89,18 @@
   input {
     font-size: 15px;
   }
+}
+
+.card-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* gap: 100px !important; */
+  margin: 5px 0;
+}
+
+.update-transaction-btn {
+  border-radius: 10px;
+  border: 1px solid black;
+  padding: 5px;
 }

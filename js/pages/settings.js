@@ -28,7 +28,7 @@ export function settings() {
       alert("Username can't be empty.");
       return;
     }
-    dispatch({ type: 'change-username', username: inputValue });
+    dispatch({ type: 'CHANGE_USERNAME', username: inputValue });
     form.reset();
   });
   return settings;
