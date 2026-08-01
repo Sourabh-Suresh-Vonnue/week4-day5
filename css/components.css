@@ -1,0 +1,106 @@
+/* transaction card */
+
+.transaction {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  background-color: rgb(168, 211, 224);
+  border: 1px solid rgba(68, 68, 68, 0.692);
+
+  > div {
+    display: flex;
+    gap: 10px;
+    padding: 5px;
+    background-color: rgb(223, 237, 250);
+  }
+
+  .transaction--text {
+    width: 60px;
+  }
+
+  .transaction--value {
+    width: 100px;
+    height: 20px;
+  }
+
+  .transaction--details-link {
+    width: fit-content;
+    text-decoration: none;
+    font-size: 14px;
+    text-align: right;
+    margin-left: auto;
+  }
+}
+
+/* [class^='transaction--'],
+[class=' transaction--'] {
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+} */
+
+.add-transaction-btn {
+  width: fit-content;
+  padding: 10px;
+  border-radius: 10px;
+  margin: auto;
+}
+
+#add-tansaction-modal:not([open]) {
+  position: absolute;
+  display: none;
+}
+
+#add-tansaction-modal {
+  /* position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: center; */
+  position: relative;
+  padding: 5px;
+  margin: auto;
+  border: 1px solid black;
+}
+
+#add-tansaction-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.041);
+  backdrop-filter: blur(1px);
+}
+
+.close-modal-btn {
+  width: 25px;
+  height: 25px;
+  position: relative;
+  right: 0;
+}
+
+.add-transaction-form {
+  padding: 10px;
+  background-color: bisque;
+  font-size: large;
+
+  label {
+    display: inline-block;
+    width: 80px;
+  }
+
+  input {
+    font-size: 15px;
+  }
+}
+
+.card-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* gap: 100px !important; */
+  margin: 5px 0;
+}
+
+.update-transaction-btn {
+  border-radius: 10px;
+  border: 1px solid black;
+  padding: 5px;
+}
