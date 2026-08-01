@@ -108,5 +108,31 @@ describe('Page component', () => {
       transactionsCount = state.transactions.length;
       expect(itemCountDOM).toBe(transactionsCount);
     });
+
+    test('update card', () => {
+      const listDOM = app.querySelector('#transactions-section');
+      const modal = listDOM.querySelectorAll('#add-tansaction-modal')[1];
+      const modalOpenMockFn = jest.fn(function mock() {
+        this.setAttribute('open', '');
+      });
+      HTMLDialogElement.prototype.showModal = modalOpenMockFn;
+
+      const firstCard = app.querySelector('#transactions .transaction');
+      expect(firstCard).not.toBeNull();
+      const updateBtn = firstCard.querySelector('.update-transaction-btn');
+      updateBtn.click();
+      expect(modal.hasAttribute('open')).toBe(true);
+    });
+
+    test('delete card', () => {
+      const transactionsDOM = app.querySelector('#transactions');
+
+      const firstCard = transactionsDOM.querySelector('.transaction');
+      expect(firstCard).not.toBeNull();
+
+      const deleteBtn = firstCard.querySelector('.delete-transaction-btn');
+      deleteBtn.click();
+      expect(transactionsDOM.children).not.toContain(firstCard);
+    });
   });
 });

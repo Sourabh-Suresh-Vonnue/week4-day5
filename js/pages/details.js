@@ -27,15 +27,16 @@ export function details(id) {
   const state = getState();
   const transactionDetails = state.transactions.find((transaction) => transaction.id == id);
 
-  if (!transactionDetails) return details;
-
-  details.querySelector('.transaction--date .transaction--value').textContent =
-    transactionDetails.date.toLocaleDateString('en-IN');
-  details.querySelector('.transaction--to .transaction--value').textContent = transactionDetails.to;
-  details.querySelector('.transaction--amount .transaction--value').textContent =
-    transactionDetails.amount;
-  details.querySelector('.transaction--note .transaction--value').textContent =
-    transactionDetails.note;
+  if (transactionDetails) {
+    details.querySelector('.transaction--date .transaction--value').textContent =
+      transactionDetails.date.toLocaleDateString('en-IN');
+    details.querySelector('.transaction--to .transaction--value').textContent =
+      transactionDetails.to;
+    details.querySelector('.transaction--amount .transaction--value').textContent =
+      transactionDetails.amount;
+    details.querySelector('.transaction--note .transaction--value').textContent =
+      transactionDetails.note;
+  }
 
   return details;
 }

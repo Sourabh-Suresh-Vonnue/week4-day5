@@ -35,8 +35,6 @@ export function createModal(formType) {
     submitBtn = addTransactionBtn('submit');
   }
   form.addEventListener('submit', (event) => {
-    console.log(event);
-
     event.preventDefault();
     const inputs = Array.from(form.querySelectorAll('input, textarea'));
     const [date, to, amount, note] = inputs.map((input) => input.value.trim());
