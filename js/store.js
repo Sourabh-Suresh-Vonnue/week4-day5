@@ -6,7 +6,7 @@ export function createStore(initialState, reducer) {
   };
   const dispatch = (action) => {
     state = reducer(state, action);
-    listeners.forEach((listener) => listener());
+    listeners.forEach((listener) => listener(state));
   };
   const subscribe = (listener) => {
     listeners.push(listener);

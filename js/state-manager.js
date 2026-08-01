@@ -40,7 +40,7 @@ let state = localState ?? {
 function reducer(state, action) {
   switch (action.type) {
     case 'ADD_EXPENSE':
-      state.transactions.push(action.transaction);
+      state.transactions.push({ ...action.transaction });
       break;
     case 'DELETE_EXPENSE':
       state.transactions = state.transactions.filter(
@@ -68,7 +68,7 @@ let { getState, dispatch, subscribe } = createStore(state, reducer);
 dispatch = storageMiddleWare({ getState: getState, dispatch: dispatch })(dispatch);
 export { getState, dispatch, subscribe };
 
-function updateUsername() {
+function updateUsername(state) {
   const usernameDOM = document.querySelector('.username .user-details--value');
   if (!usernameDOM) return;
   usernameDOM.textContent = state.username;
@@ -76,7 +76,7 @@ function updateUsername() {
 
 subscribe(updateUsername);
 
-function updateTotalExpense() {
+function updateTotalExpense(state) {
   const expenseTodayDOM = document.querySelector('#expense-today .overview-value');
   const expenseMonthDOM = document.querySelector('#expense-month .overview-value');
   if (!expenseTodayDOM || !expenseMonthDOM) return;
@@ -102,7 +102,7 @@ function updateTotalExpense() {
 
 subscribe(updateTotalExpense);
 
-function updateTransactionList() {
+function updateTransactionList(state) {
   const transactionsListDOM = document.querySelector('#transactions');
   if (!transactionsListDOM) return;
   transactionsListDOM.innerHTML = '';
